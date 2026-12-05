@@ -395,7 +395,6 @@ public class LiveDisplayService extends LineageSystemService {
 
         @Override
         public boolean setPictureAdjustment(final HSIC hsic) {
-            // Was unprotected: any app could rewrite the persisted picture adjustment.
             enforceManagePermission();
             return mReady && mPAC.setPictureAdjustment(hsic);
         }

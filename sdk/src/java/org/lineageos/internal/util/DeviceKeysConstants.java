@@ -34,7 +34,11 @@ public class DeviceKeysConstants {
         VOLUME_PANEL,
         CLEAR_ALL_NOTIFICATIONS,
         NOTIFICATIONS,
-        QS_PANEL;
+        QS_PANEL,
+        POWER_MENU,
+        CONTEXTUAL_SEARCH,
+        SILENCE_CALL,
+        LAUNCH_APP;
 
         public static Action fromIntSafe(int id) {
             if (id < NOTHING.ordinal() || id >= Action.values().length) {
@@ -47,6 +51,51 @@ public class DeviceKeysConstants {
             return fromIntSafe(LineageSettings.System.getIntForUser(cr,
                     setting, def.ordinal(), UserHandle.USER_CURRENT));
         }
+    }
+
+    /** Action of the Quick Tap gesture when KEY_QUICK_TAP_ACTION is unset. */
+    public static final Action QUICK_TAP_DEFAULT_ACTION = Action.SCREENSHOT;
+
+    /**
+     * Whether the Quick Tap gesture can perform {@code action} while the screen is off.
+     */
+    public static boolean canQuickTapRunWithScreenOff(Action action) {
+        switch (action) {
+            case PLAY_PAUSE_MUSIC:
+            case CYCLE_RINGER_MODE:
+            case TORCH:
+            case SILENCE_CALL:
+            case SLEEP:
+            case LAUNCH_CAMERA:
+            case POWER_MENU:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /**
+     * Whether the Quick Tap gesture wakes the screen before performing {@code action}
+     * while the screen is off.
+     */
+    public static boolean doesQuickTapWakeForAction(Action action) {
+        return action == Action.LAUNCH_CAMERA || action == Action.POWER_MENU;
+    }
+
+    /**
+     * Setting holding the app (flattened ComponentName) opened when the action stored in
+     * {@code actionSetting} is {@link Action#LAUNCH_APP}.
+     */
+    public static String getLaunchAppSetting(String actionSetting) {
+        return actionSetting + LineageSettings.System.KEY_ACTION_LAUNCH_APP_SUFFIX;
+    }
+
+    /**
+     * Setting holding the shortcut id opened when the action stored in {@code actionSetting}
+     * is {@link Action#LAUNCH_APP}. Empty or unset opens the app itself.
+     */
+    public static String getLaunchShortcutSetting(String actionSetting) {
+        return actionSetting + LineageSettings.System.KEY_ACTION_LAUNCH_SHORTCUT_SUFFIX;
     }
 
     // Masks for checking presence of hardware keys.
